@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #003366;
+            color: white;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+        }
+        .food-category {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .food-category img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .sub-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Larger sub-items */
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            max-width: 1300px;
+            margin: 20px auto;
+        }
+        .sub-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .sub-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        .sub-item img {
+            width: 250px; /* Increased size */
+            height: 180px; /* Increased height */
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .price {
+            display: block;
+            font-weight: bold;
+            color: #d35400;
+            font-size: 18px;
+        }
+        .back-button {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            font-size: 16px;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>South Indian</h1>
+    <a href="#" onclick="history.back();" class="back-button">Back</a>
+</header>
+
+<div class="food-category">
+    <img src="https://i.imgur.com/yzkam4k.jpeg" alt="South Indian">
+    <h2>South Indian</h2>
+</div>
+
+<div class="sub-items">
+    <div class="sub-item">
+        <img src="https://i.imgur.com/Rox3710.jpeg" alt="Upma">
+        <p>Upma</p>
+        <span class="price">₹35</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/cExZMIC.jpeg" alt="Payasam">
+        <p>Payasam</p>
+        <span class="price">₹125</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/quYWcRI.jpeg" alt="Idli">
+        <p>Idli</p>
+        <span class="price">₹40</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/uhlrnqH.jpeg" alt="Uttapam">
+        <p>Uttapam</p>
+        <span class="price">₹120</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/vy6ydBs.jpeg" alt="Sambhar Vada">
+        <p>Sambhar Vada</p>
+        <span class="price">₹70</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/yw1yPac.jpeg" alt="Dosa">
+        <p>Dosa</p>
+        <span class="price">₹70</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/S8UbKLX.jpeg" alt="Appe">
+        <p>Appe</p>
+        <span class="price">₹190</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/UnFuGqh.jpeg" alt="Sabudana Khichadi">
+        <p>Sabudana Khichadi</p>
+        <span class="price">₹65</span>
+    </div>
+</div>
+
+</body>
+</html>

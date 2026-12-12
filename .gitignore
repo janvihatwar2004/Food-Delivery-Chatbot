@@ -1,0 +1,39 @@
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE settings
+.idea/
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Executable files
+*.exe
+*.exe.old
+
+# Database backups
+*_backup.sql
+backups/
+
+# Payment QR images
+static/qrcodes/
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&family=Dancing+Script&family=Oswald:wght@500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🌟 Body Styling */
+body {
+    background-color: #f5f5f5;
+}
+
+/* 🌄 Hero Section */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: url('https://i.imgur.com/9NpPwXx.png') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* 📌 Sticky Navbar */
+.navbar {
+    background-color: #fff;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #555;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar a:hover {
+    background-color: #f5f5f5;
+    border-radius: 10px;
+}
+
+/* 🔎 Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 25px; /* Rounded edges */
+    padding: 10px 20px;
+    width: 800px; /* Fixed width */
+    height: 50px; /* Fixed height */
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative; /* Needed for search results positioning */
+    max-width: 90%; /* Responsive */
+}
+
+/* 🔍 Search Icon */
+.search-icon {
+    font-size: 18px;
+    color: #555;
+    margin-right: 12px;
+}
+
+/* ✏ Search Input */
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: 18px;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    background: transparent;
+}
+
+/* 🔽 Search Results Dropdown */
+#searchResults {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 0 0 10px 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none; /* Initially hidden */
+}
+
+/* 📌 Search Result Items */
+.search-item {
+    padding: 12px 15px;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 🌟 Last Search Item */
+.search-item:last-child {
+    border-bottom: none;
+}
+
+/* 🎨 Hover Effect on Search Results */
+.search-item:hover {
+    background: #f5f5f5;
+}
+
+/* 🔗 Search Result Links */
+.search-item a {
+    text-decoration: none;
+    color: black;
+    display: block;
+    width: 100%;
+}
+
+/* 🎭 Icons in Search Results */
+.suggestion-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* 🔘 Scrollbar for Search Results */
+#searchResults::-webkit-scrollbar {
+    width: 8px;
+}
+
+#searchResults::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+#searchResults::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* 📱 Responsive Adjustments */
+@media screen and (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 50px;
+    }
+
+    .search-bar {
+        width: 600px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .search-bar {
+        width: 90%;
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .search-bar {
+        width: 100%;
+        padding: 8px;
+    }
+}
+
+.parent-container {
+    margin: 0;
+    padding: 0;
+    display: flex; /* If using flexbox */
+    justify-content: center; /* Adjust alignment */
+    align-items: center; /* Center vertically */
+    gap: 0px; /* Reduce space between elements */
+}
+
+.food-categories {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 25px;
+    padding: 15px;
+    white-space: nowrap;
+    scrollbar-width: none; /* Hide scrollbar in Firefox */
+    width: 100%;
+    min-width: 100%;
+    justify-content: flex-start;
+}
+
+/* Hide scrollbar for Chrome, Safari */
+.food-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.food-item {
+    flex: 0 0 auto;
+    width: 180px; /* Increased size */
+    text-align: center;
+    scroll-snap-align: center;
+}
+
+.food-item img {
+    width: 180px; /* Increased size */
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+.food-item img:hover {
+    transform: scale(1.05);
+}
+
+.food-item p {
+    margin: 8px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.food-item a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Quality Assured Section */
+.quality-section {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(to bottom, #6B4226, #4E2A14);
+    border-radius: 15px;
+    margin: 40px auto;
+    max-width: 1000px;
+    color: white;
+}
+
+.quality-section h2 {
+    color: #FFD700;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.quality-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.quality-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 20px;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.quality-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+}
+
+
+
+/* Offers Section */
+.offers-section {
+    text-align: center;
+    margin: 50px auto;
+    max-width: 1000px;
+}
+
+.offers-section h2 {
+    font-size: 26px; /* Slightly larger for emphasis */
+    font-weight: 800; /* Extra bold */
+    color: #a1022e; /* Dark Cherry Red */
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-transform: uppercase; /* Optional: Makes it stand out more */
+}
+
+
+.offers-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 20px;
+    scrollbar-width: none;
+    position: relative;
+}
+
+.offers-container::-webkit-scrollbar {
+    display: none;
+}
+
+.offer-card {
+    min-width: 300px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.offer-text {
+    flex-grow: 1;
+}
+
+.offer-title {
+    color: #007b3e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.offer-description {
+    font-size: 16px;
+    color: #333;
+}
+
+.offer-code {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.offer-icon {
+    width: 60px;
+    height: 60px;
+}
+
+/* Dots for scrolling */
+.dots-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #007b3e;
+}
+
+
+
+/* Contact Section */
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    width: 100%;
+}
+
+.contact-section h2 {
+    font-size: 28px;
+    font-weight: 800; /* Extra bold */
+    color: #a1022e; /* Dark Cherry Red */
+    text-transform: uppercase; /* Optional: Makes it stand out more */
+}
+
+.contact-section p {
+    font-size: 16px;
+    font-weight: bold; /* Makes the text bold */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+
+/* Contact Container - Fixing Layout for 4 Cards in One Row */
+.contact-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap; /* Prevents wrapping */
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+    overflow-x: auto; /* Enables horizontal scrolling if needed */
+    padding: 20px;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers content */
+    justify-content: center;
+    flex-shrink: 0; /* Ensures cards don’t shrink */
+}
+
+.contact-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e4d28;
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+
+.security-section, .feedback-section {
+    text-align: center; 
+    padding: 40px;
+    background: #fff;
+    border-radius: 15px;
+    margin: 40px auto;
+    max-width: 800px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.security-section h2, 
+.feedback-section h2 {
+    font-size: 26px; /* Matches Top Offers */
+    font-weight: 800; /* Extra bold */
+    color: #a1022e; /* Dark Cherry Red */
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-transform: uppercase;
+}
+
+/* Styling for paragraph text */
+.security-section p {
+    font-size: 16px;
+    font-weight: bold; /* Makes the paragraph bold */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Making the email bold */
+.security-section p a {
+    font-weight: bold;
+    color: #007b3e; /* Adjust color if needed */
+    text-decoration: none;
+}
+
+.feedback-section p {
+    font-size: 16px;
+    font-weight: bold; /* Makes the paragraph bold */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+
+/* Centering form elements */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Input and textarea styling */
+.feedback-form input, 
+.feedback-form textarea {
+    width: 100%;
+    max-width: 600px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+/* Input focus effect */
+.feedback-form input:focus, 
+.feedback-form textarea:focus {
+    border-color: #007b3e;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 62, 0.3);
+}
+
+/* Button styling */
+.feedback-form button {
+    background-color: #007b3e;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+/* Button hover effect */
+.feedback-form button:hover {
+    background-color: #005f2e;
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .security-section, .feedback-section {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .feedback-form input, 
+    .feedback-form textarea {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="font-oswald">JSN FOOD</h1>
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchBar" placeholder="Search for food..." onkeyup="showSuggestions(this.value)">
+        </div>
+        <div id="searchResults" class="search-results"></div> <!-- ✅ Autocomplete dropdown -->
+    </div>
+</div>
+
+
+
+
+    <!-- Food Categories -->
+	<section class="offers-section">
+        <h2>Explore Categories</h2>
+	
+<div class="food-categories" id="foodScroll">
+    <div class="food-item"><a href="Desserts.html"><img src="https://i.imgur.com/R3ASVBL.jpeg" alt="Desserts"><p>Desserts</p></a></div>
+    <div class="food-item"><a href="Beverages.html"><img src="https://i.imgur.com/3xOpvy8.jpeg" alt="Beverages"><p>Beverages</p></a></div>
+    <div class="food-item"><a href="South-Indian.html"><img src="https://i.imgur.com/yzkam4k.jpeg" alt="South-Indian"><p>South-Indian</p></a></div>
+    <div class="food-item"><a href="Italian-Cuisine.html"><img src="https://i.imgur.com/OQvFkuG.jpeg" alt="Italian Cuisine"><p>Italian Cuisine</p></a></div>
+    <div class="food-item"><a href="Fast-Food.html"><img src="https://i.imgur.com/H5dKfY7.jpeg" alt="Fast Food"><p>Fast Food</p></a></div>
+    <div class="food-item"><a href="Chinese.html"><img src="https://i.imgur.com/pD85K4d.jpeg" alt="Chinese"><p>Chinese</p></a></div>
+    <div class="food-item"><a href="Sweets.html"><img src="https://i.imgur.com/aMLDymj.jpeg" alt="Sweets"><p>Sweets</p></a></div>
+    <div class="food-item"><a href="Curry.html"><img src="https://i.imgur.com/Con80gX.jpeg" alt="Curry"><p>Curry</p></a></div>
+    <div class="food-item"><a href="rice.html"><img src="https://i.imgur.com/ppQaXTY.jpeg" alt="Rice"><p>Rice</p></a></div>
+    <div class="food-item"><a href="thali.html"><img src="https://i.imgur.com/KxwEhE0.jpeg" alt="Thali"><p>Thali</p></a></div>
+    <div class="food-item"><a href="roti.html"><img src="https://i.imgur.com/tcjRIxf.jpeg" alt="Roti"><p>Roti</p></a></div>
+    <div class="food-item"><a href="veggies.html"><img src="https://i.imgur.com/ICFCu3X.jpeg" alt="Veggies"><p>Veggies</p></a></div>
+    <div class="food-item"><a href="Chutneys.html"><img src="https://i.imgur.com/KxKumv6.jpeg" alt="Chutneys"><p>Chutneys</p></a></div>
+    <div class="food-item"><a href="paratha.html"><img src="https://i.imgur.com/1tV3vGe.jpeg" alt="Parathas"><p>Parathas</p></a></div>
+    <div class="food-item"><a href="soup.html"><img src="https://i.imgur.com/fVLpvIl.jpeg" alt="soup"><p>soup</p></a></div>
+
+</div>
+
+</div>
+</section>
+
+<!-- Scroll Dots -->
+<div class="dots-container" id="dotsContainer"></div>
+
+    <section class="quality-section">
+        <h2>Quality Assured</h2>
+        <div class="quality-container">
+            <div class="quality-card">
+                <img src="https://i.imgur.com/GCx2HNA.jpeg" alt="Finest Ingredients">
+                <h3>Finest Ingredients</h3>
+                <p>Made from the finest quality ingredients.</p>
+            </div>
+            <div class="quality-card">
+                <img src="https://i.imgur.com/vfWQ9qx.jpeg" alt="Expert Chef">
+                <h3>Expert Chef</h3>
+                <p>Our chefs are trained in world-class culinary techniques.</p>
+            </div>
+            <div class="quality-card">
+                <img src="https://i.imgur.com/asEt2FL.jpeg" alt="Safety and Quality Standards">
+                <h3>Safety Standards</h3>
+                <p>We follow the highest safety and quality standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <h2>Top Offers</h2>
+        <div class="offers-container" id="offers-container">
+            <div class="offer-card">
+                <div class="offer-text">
+                    <div class="offer-title">Rs.100 OFF</div>
+                    <p class="offer-description">Flat Rs.100 off on Rs.599</p>
+                    <button class="offer-code">LPN100</button>
+                </div>
+                <img class="offer-icon" src="https://i.imgur.com/30SWnQ5.jpeg" alt="Offer">
+            </div>
+			<div class="offer-card">
+                <div class="offer-text">
+                    <div class="offer-title">Rs.300 OFF</div>
+                    <p class="offer-description">Flat Rs.300 off on Rs.599</p>
+                    <button class="offer-code">LPN300</button>
+                </div>
+                <img class="offer-icon" src="https://i.imgur.com/30SWnQ5.jpeg" alt="Offer">
+            </div>
+			<div class="offer-card">
+                <div class="offer-text">
+                    <div class="offer-title">Rs.50 OFF</div>
+                    <p class="offer-description">Flat Rs.50 off on Rs.199</p>
+                    <button class="offer-code">LPN0</button>
+                </div>
+                <img class="offer-icon" src="https://i.imgur.com/30SWnQ5.jpeg" alt="Offer">
+            </div>
+			<div class="offer-card">
+                <div class="offer-text">
+                    <div class="offer-title">Rs.100 OFF</div>
+                    <p class="offer-description">Flat Rs.100 off on Rs.299</p>
+                    <button class="offer-code">LPN10</button>
+                </div>
+                <img class="offer-icon" src="https://i.imgur.com/30SWnQ5.jpeg" alt="Offer">
+            </div>
+			<div class="offer-card">
+                <div class="offer-text">
+                    <div class="offer-title">Rs.120 OFF</div>
+                    <p class="offer-description">Flat Rs.120 off on Rs.459</p>
+                    <button class="offer-code">LPN600</button>
+                </div>
+                <img class="offer-icon" src="https://i.imgur.com/30SWnQ5.jpeg" alt="Offer">
+            </div>
+			</div>
+        <div class="dots-container" id="dots-container"></div>
+    </section>
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Let's Connect! We'd Love to Hear from You</h2>
+    <p>JSN FOOD - Portfolio Demonstration Project</p>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <img src="https://i.imgur.com/8mHzPnF.jpeg" alt="Address">
+            <h3>Address</h3>
+            <p>Nagpur, Maharashtra, India</p>
+        </div>
+
+        <div class="contact-card">
+            <img src="https://i.imgur.com/F8ApWdq.jpeg" alt="Email">
+            <h3>Email for Customer Support</h3>
+            <p>support@example.com</p>
+        </div>
+
+        <div class="contact-card">
+            <img src="https://i.imgur.com/Hsb59ko.jpeg" alt="Email">
+            <h3>Email for Franchise Enquiry</h3>
+            <p>franchise@example.com</p>
+        </div>
+
+        <div class="contact-card">
+            <img src="https://i.imgur.com/SwiKvPc.jpeg" alt="Phone">
+            <h3>Phone</h3>
+            <p>Demo Project</p>
+            <p>No Live Phone Support</p>
+        </div>
+
+    </div>
+</section>
+<!-- Additional Section Below Contact -->
+<section class="security-section">
+    <h2>HAVE SECURITY CONCERNS?</h2>
+    <p>Portfolio Demonstration Project</p>
+    <p>No live customer support is available.</p>
+</section>
+
+<section class="feedback-section">
+    <h2>Your Thoughts Matter to Us!!</h2>
+    <p>Tell us what’s on your mind! Whether it's a suggestion, query, or just a friendly hello, we’re here to listen.</p>
+    
+    <form class="feedback-form" id="feedback-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Success Message -->
+    <div id="success-message" style="display: none;">
+        <p>Successfully Submitted! Thank you for your message.</p>
+    </div>
+</section>
+
+<script src="search.js"></script>
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<df-messenger
+    intent="WELCOME"
+    chat-title="Yum-Yum:-)"
+    agent-id="YOUR_DIALOGFLOW_AGENT_ID"
+    language-code="en"
+></df-messenger>
+
+<section class="security-section">
+    <h2>QR Code Payment - Demo</h2>
+
+    <p>Choose Google Pay or PhonePe using
+        our Yum-Yum chatbot.</p>
+
+    <p>Generate a dynamic QR code based on
+        your Order ID and payable amount.</p>
+
+    <p>For demonstration purposes only.
+        No real money transfers are accepted.</p>
+</section>
+
+
+</body>
+
+</html>

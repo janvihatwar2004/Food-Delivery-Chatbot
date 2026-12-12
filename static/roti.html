@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roti Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #003366;
+            color: white;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+        }
+        .food-category {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .food-category img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .sub-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            max-width: 1300px;
+            margin: 20px auto;
+        }
+        .sub-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .sub-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        .sub-item img {
+            width: 250px;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .price {
+            display: block;
+            font-weight: bold;
+            color: #ff5733;
+            font-size: 18px;
+        }
+        .back-button {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            font-size: 16px;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Roti Menu</h1>
+    <a href="#" onclick="history.back();" class="back-button">Back</a>
+</header>
+
+<div class="food-category">
+    <img src="https://i.imgur.com/tcjRIxf.jpeg" alt="Roti">
+    <h2>Varieties of Roti</h2>
+</div>
+
+<div class="sub-items">
+    <div class="sub-item">
+        <img src="https://i.imgur.com/85Wfabp.jpeg" alt="Garlic Naan">
+        <p>Garlic Naan</p>
+        <span class="price">₹50</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/fnrx08L.jpeg" alt="Butter Naan">
+        <p>Butter Naan</p>
+        <span class="price">₹40</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/7PiBJ76.jpeg" alt="Plain Roti">
+        <p>Plain Roti</p>
+        <span class="price">₹15</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/MVMlHUt.jpeg" alt="Tawa Roti">
+        <p>Tawa Roti</p>
+        <span class="price">₹20</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/Snw76sK.jpeg" alt="Tandoori Roti">
+        <p>Tandoori Roti</p>
+        <span class="price">₹25</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/KXwiy7o.jpeg" alt="Rumali Roti">
+        <p>Rumali Roti</p>
+        <span class="price">₹30</span>
+    </div>
+    <div class="sub-item">
+        <img src="https://i.imgur.com/HI9mSCq.jpeg" alt="Makke ki Roti">
+        <p>Makke ki Roti</p>
+        <span class="price">₹35</span>
+    </div>
+</div>
+
+</body>
+</html>

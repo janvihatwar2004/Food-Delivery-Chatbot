@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tab-button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .tab-button:hover {
+            background-color: #0056b3;
+        }
+
+        .service {
+            display: none;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            text-align: center;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        ul li {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.5s ease-in-out forwards;
+        }
+
+        ul li:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        ul li:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        ul li:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        ul li:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        ul li:nth-child(5) {
+            animation-delay: 1.9s;
+        }
+
+        ul li:nth-child(6) {
+            animation-delay: 2s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 2;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 2;
+                transform: translateX(0);
+            }
+        }
+
+        .feedback-history {
+            margin-top: 20px;
+        }
+
+        .rating {
+            margin-top: 20px;
+        }
+
+        .star {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .star.selected {
+            color: gold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Our Services</h1>
+        <a href="dashboard.html" class="back-button">Back </a>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-button" onclick="showService('delivery')">Delivery Options</button>
+        <button class="tab-button" onclick="showService('support')">Customer Support</button>
+        <button class="tab-button" onclick="showService('feedback')">Feedback</button>
+        <button class="tab-button" onclick="showService('rewards')">Rewards</button>
+    </div>
+
+    <section id="delivery" class="service active">
+        <h2>Delivery Options</h2>
+        <ul>
+            <li>🚚 Fast Delivery - Get your food within 30 minutes.</li>
+            <li>⏰ Scheduled Delivery - Choose your preferred delivery time.</li>
+            <li>🥡 Takeaway - Pick up your order from the restaurant.</li>
+            <li>🛡️ Contactless Delivery - Safe and hygienic delivery without contact.</li>
+            <li>💵 Cash on Delivery - Pay after receiving your order.</li>
+            <li>💳 Online Payment - Pay via UPI, Card, or Wallet.</li>
+        </ul>
+    </section>
+
+    <section id="support" class="service">
+        <h2>Customer Support</h2>
+        <p>Reach out to us via live chat, email, or our helpline for assistance.</p>
+        <p>24/7 support available for all your needs.</p>
+    </section>
+
+    <section id="feedback" class="service">
+        <h2>Feedback</h2>
+        <textarea rows="5" cols="50" placeholder="Write your feedback here..." id="feedbackInput"></textarea>
+        <br>
+        <button class="tab-button" onclick="submitFeedback()">Submit Feedback</button>
+        <div class="success-message" id="feedbackSuccess">Feedback successfully submitted!</div>
+
+        <!-- Feedback History Section -->
+        <div class="feedback-history">
+            <h3>Your Feedback History:</h3>
+            <ul id="feedbackHistory"></ul>
+        </div>
+
+        <!-- Rating Section -->
+        <div class="rating">
+            <h3>Rate Us:</h3>
+            <span class="star" onclick="rateUs(1)">★</span>
+            <span class="star" onclick="rateUs(2)">★</span>
+            <span class="star" onclick="rateUs(3)">★</span>
+            <span class="star" onclick="rateUs(4)">★</span>
+            <span class="star" onclick="rateUs(5)">★</span>
+        </div>
+    </section>
+
+    <section id="rewards" class="service">
+        <h2>Rewards</h2>
+        <p>Earn points and redeem exciting rewards with every order.</p>
+        <p>Check your reward points and available offers here.</p>
+    </section>
+
+    <script>
+        function showService(serviceId) {
+            const services = document.querySelectorAll('.service');
+            services.forEach(service => service.classList.remove('active'));
+            document.getElementById(serviceId).classList.add('active');
+        }
+
+        function submitFeedback() {
+            const feedbackInput = document.getElementById('feedbackInput').value;
+            const successMessage = document.getElementById('feedbackSuccess');
+            const feedbackHistory = document.getElementById('feedbackHistory');
+
+            if (feedbackInput.trim() !== '') {
+                successMessage.style.display = 'block';
+
+                // Add feedback to history
+                const feedbackItem = document.createElement('li');
+                feedbackItem.textContent = feedbackInput;
+                feedbackHistory.appendChild(feedbackItem);
+
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    document.getElementById('feedbackInput').value = '';
+                }, 3000);
+            }
+        }
+
+        function rateUs(rating) {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('selected');
+                } else {
+                    star.classList.remove('selected');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
