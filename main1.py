@@ -1,7 +1,11 @@
+import os
+import secrets
+from fastapi import HTTPException
 
 from fastapi import FastAPI, Request
 from starlette.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 
 from track_order import handle_track_order
 from add_to_cart import handle_add_to_cart
@@ -43,9 +47,7 @@ app.mount(
 
 @app.get("/")
 def home():
-    return {
-        "message": "FastAPI Webhook for Dialogflow is running!"
-    }
+    return RedirectResponse(url="/static/dashboard.html")
 
 
 # --------------------------------------------------
@@ -54,6 +56,14 @@ def home():
 
 @app.post("/webhook")
 async def webhook(request: Request):
+
+    expected_token = os.getenv("CHATBOT_WEBHOOK_TOKEN")
+    received_token = request.headers.get("X-Webhook-Token", "")
+
+    if not expected_token or not secrets.compare_digest(
+        received_token, expected_token
+    ):
+        raise HTTPException(status_code=401, detail="Unauthorized")
 
     data = await request.json()
 
