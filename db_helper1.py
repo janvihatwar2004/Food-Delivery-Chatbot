@@ -6,10 +6,11 @@ import os
 
 
 DB_CONFIG = {
-    "host": "127.0.0.1",
-    "user": "chatbot_user",
+    "host": os.getenv("CHATBOT_DB_HOST", "127.0.0.1"),
+    "port": int(os.getenv("CHATBOT_DB_PORT", "3306")),
+    "user": os.getenv("CHATBOT_DB_USER", "chatbot_user"),
     "password": os.environ["CHATBOT_DB_PASSWORD"],
-    "database": "fooditem_db"
+    "database": os.getenv("CHATBOT_DB_NAME", "fooditem_db")
 }
 
 QR_CODE_DIR = "static/qrcodes/"
@@ -60,7 +61,7 @@ def get_order_status(order_id):
 
 
 def store_order_id(order_id):
-    """Ensures order_id exists in Track_Order before adding food items."""
+    """Ensures order_id exists in track_order before adding food items."""
     if not (1000 <= order_id <= 1100):
         return {"error": "Order ID must be between 1000 and 1100."}
 
@@ -72,19 +73,19 @@ def store_order_id(order_id):
     try:
         cursor = connection.cursor()
 
-        # ✅ Ensure order_id exists in Track_Order (fix FK error)
-        cursor.execute("SELECT order_id FROM Track_Order WHERE order_id = %s", (order_id,))
+        # ✅ Ensure order_id exists in track_order (fix FK error)
+        cursor.execute("SELECT order_id FROM track_order WHERE order_id = %s", (order_id,))
         result = cursor.fetchone()
-        print(f"[DEBUG] Checking if Order ID {order_id} exists in Track_Order: {result}")
+        print(f"[DEBUG] Checking if Order ID {order_id} exists in track_order: {result}")
 
         if not result:
             cursor.execute(
-                "INSERT INTO Track_Order (order_id, status, estimated_time) "
+                "INSERT INTO track_order (order_id, status, estimated_time) "
                 "VALUES (%s, 'Pending', '00:30:00')",
                 (order_id,)
             )
             connection.commit()
-            print(f"[DEBUG] Inserted Order ID {order_id} into Track_Order")
+            print(f"[DEBUG] Inserted Order ID {order_id} into track_order")
 
         return {"success": True, "order_id": order_id}
 
@@ -106,12 +107,12 @@ def update_order(order_id, food_items):
     try:
         cursor = connection.cursor()
 
-        # ✅ Ensure order_id exists in Track_Order before adding food
-        cursor.execute("SELECT order_id FROM Track_Order WHERE order_id = %s", (order_id,))
+        # ✅ Ensure order_id exists in track_order before adding food
+        cursor.execute("SELECT order_id FROM track_order WHERE order_id = %s", (order_id,))
         result = cursor.fetchone()
 
         if not result:
-            return {"error": f"Order ID {order_id} does not exist in Track_Order."}
+            return {"error": f"Order ID {order_id} does not exist in track_order."}
 
         ordered_items = []  # Store ordered items
 
@@ -130,7 +131,7 @@ def update_order(order_id, food_items):
             total_price = Decimal(str(price)) * Decimal(str(quantity))
 
             cursor.execute(
-                """INSERT INTO Orders_food (order_id, item_name, quantity, total_price) 
+                """INSERT INTO orders_food (order_id, item_name, quantity, total_price) 
                    VALUES (%s, %s, %s, %s) 
                    ON DUPLICATE KEY UPDATE 
                    quantity = quantity + %s, total_price = total_price + %s""",
@@ -178,26 +179,26 @@ def add_to_existing_order(order_id: int, items: dict):
             discount_amount = total_price * 0.1  # Example: 10% discount
             final_price = total_price + tax_amount - discount_amount
 
-            # ✅ Corrected quantity update in Orders_food
+            # ✅ Corrected quantity update in orders_food
             cursor.execute("""
-                           INSERT INTO Orders_food (order_id, item_name, quantity, total_price)
+                           INSERT INTO orders_food (order_id, item_name, quantity, total_price)
                            VALUES (%s, %s, %s, %s)
                            ON DUPLICATE KEY UPDATE 
-                           quantity = Orders_food.quantity + VALUES(quantity), 
-                           total_price = Orders_food.total_price + VALUES(total_price)
+                           quantity = orders_food.quantity + VALUES(quantity), 
+                           total_price = orders_food.total_price + VALUES(total_price)
                        """, (order_id, item, quantity, total_price))
 
-            # ✅ Ensure correct quantity update in `Final_Bill`
+            # ✅ Ensure correct quantity update in `final_bill`
             cursor.execute("""
-                            INSERT INTO Final_Bill (order_id, item_name, price_per_item, quantity, 
+                            INSERT INTO final_bill (order_id, item_name, price_per_item, quantity, 
                                                    total_price, tax_amount, discount_amount, final_price, bill_date)
                             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NOW())
                             ON DUPLICATE KEY UPDATE 
-                            quantity = Final_Bill.quantity + VALUES(quantity), 
-                            total_price = Final_Bill.total_price + VALUES(total_price),
-                            tax_amount = Final_Bill.tax_amount + VALUES(tax_amount),
-                            discount_amount = Final_Bill.discount_amount + VALUES(discount_amount),
-                            final_price = Final_Bill.final_price + VALUES(final_price)
+                            quantity = final_bill.quantity + VALUES(quantity), 
+                            total_price = final_bill.total_price + VALUES(total_price),
+                            tax_amount = final_bill.tax_amount + VALUES(tax_amount),
+                            discount_amount = final_bill.discount_amount + VALUES(discount_amount),
+                            final_price = final_bill.final_price + VALUES(final_price)
                         """, (
             order_id, item, price_per_item, quantity, total_price, tax_amount, discount_amount, final_price))
 
@@ -220,14 +221,14 @@ def remove_from_existing_order(order_id: int, items: list, quantities: list):
             for item, quantity in zip(items, quantities):
                 # Reduce quantity by the given amount
                 cursor.execute("""
-                    UPDATE Orders_food 
+                    UPDATE orders_food 
                     SET quantity = GREATEST(quantity - %s, 0) 
                     WHERE order_id = %s AND item_name = %s
                 """, (quantity, order_id, item))
 
                 # Remove item if quantity reaches 0
                 cursor.execute("""
-                    DELETE FROM Orders_food 
+                    DELETE FROM orders_food 
                     WHERE order_id = %s AND item_name = %s AND quantity = 0
                 """, (order_id, item))
 
@@ -283,7 +284,7 @@ def get_final_bill(order_id):
 
         query = """
         SELECT item_name, price_per_item, quantity, total_price, tax_amount, discount_amount, final_price
-        FROM Final_Bill WHERE order_id = %s
+        FROM final_bill WHERE order_id = %s
         """
         cursor.execute(query, (order_id,))
         bill_items = cursor.fetchall()
@@ -318,9 +319,9 @@ def update_payment_status(order_id, payment_status, transaction_id):
     try:
         cursor = connection.cursor()
 
-        # Update payment status in Final_Bill table
+        # Update payment status in final_bill table
         cursor.execute("""
-            UPDATE Final_Bill 
+            UPDATE final_bill 
             SET payment_status = %s, transaction_id = %s
             WHERE order_id = %s
         """, (payment_status, transaction_id, order_id))
@@ -344,7 +345,7 @@ def get_payment_status(order_id: int) -> dict:
     try:
         with connection.cursor(dictionary=True) as cursor:
             cursor.execute("""
-                SELECT payment_status, transaction_id FROM Final_Bill WHERE order_id = %s
+                SELECT payment_status, transaction_id FROM final_bill WHERE order_id = %s
             """, (order_id,))
             result = cursor.fetchone()
 
